@@ -125,7 +125,7 @@ function onResize(): void {
 }
 window.addEventListener('resize', onResize);
 
-async function tick(): Promise<void> {
+function tick(): void {
   stats.begin();
 
   const nowMs = performance.now();
@@ -148,11 +148,15 @@ async function tick(): Promise<void> {
   controls.update();
   renderer.render(scene, camera);
 
-  // Drain the WebGPU timestamp-query pools each frame. Without these the
-  // pool fills up after ~256 frames and stats-gl logs "Maximum number of
-  // queries exceeded" warnings on every subsequent frame.
-  await renderer.resolveTimestampsAsync(TimestampQuery.COMPUTE);
-  await renderer.resolveTimestampsAsync(TimestampQuery.RENDER);
+  // Drain three.js's internal timestamp pools fire-and-forget. The pool
+  // resets currentQueryIndex synchronously inside _resolveQueries() before
+  // the GPU readback (WebGPUTimestampQueryPool.js), so the slot is freed
+  // the instant we call this — no need to await. (stats-gl uses its own
+  // separate timestamp pipeline, so we never read back three's numbers.
+  // We're only calling this to keep three's pool from filling up and
+  // logging "Maximum number of queries exceeded".)
+  void renderer.resolveTimestampsAsync(TimestampQuery.COMPUTE);
+  void renderer.resolveTimestampsAsync(TimestampQuery.RENDER);
 
   stats.end();
   stats.update();
