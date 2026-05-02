@@ -1,0 +1,23 @@
+{
+  "name": "breaking-waves-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Standalone demo of the parametric breaking-wave + FFT ocean tech used in finalsurf — orbit camera, EXR skybox, Tweakpane controls, and a 2D real-time visualization of the leading wave's parametric profile.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tweakpane/core": "^2.0.5",
+    "stats-gl": "^4.1.0",
+    "three": "^0.184.0",
+    "tweakpane": "^4.0.5"
+  },
+  "devDependencies": {
+    "@types/three": "^0.184.0",
+    "typescript": "^5.7.2",
+    "vite": "^7.0.0"
+  }
+}
